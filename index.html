@@ -21,7 +21,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Zen Kaku Gothic New',sans-serif;background:#fff;color:#26221F;max-width:480px;margin:0 auto}
+body{font-family:'Zen Kaku Gothic New',sans-serif;word-break:auto-phrase;line-break:strict;background:#fff;color:#26221F;max-width:480px;margin:0 auto}
 img{max-width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -55,10 +55,10 @@ header img{width:36px;height:36px;object-fit:cover;background:#fff;border-radius
 .sign{background:#2E4B3F;color:#fff;border:2px solid #fff;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:900;white-space:nowrap}
 .sign .arr{color:#F2C14E}
 section{padding:48px 20px}
-h2{font-family:'Dela Gothic One';font-weight:400;font-size:24px;display:flex;align-items:center;gap:12px}
+h2{text-wrap:balance;font-family:'Dela Gothic One';font-weight:400;font-size:24px;display:flex;align-items:center;gap:12px}
 h2::before{content:'';width:4px;height:24px;background:#E93A78;flex:none}
 .card{background:#fff;border:2px solid #26221F;border-radius:12px;box-shadow:5px 5px 0 #E93A78;padding:20px;margin-top:16px}
-.card h3{font-size:20px;font-weight:900;margin-bottom:8px}
+.card h3{text-wrap:balance;font-size:20px;font-weight:900;margin-bottom:8px}
 .card p{font-size:15px;line-height:1.8}
 .photo-frame{background:#fff;padding:10px 10px 12px;border:2px solid #26221F;box-shadow:6px 8px 0 rgba(38,34,31,.85);margin-top:24px}
 .photo-frame img{width:100%;height:300px;display:block;object-fit:cover}
@@ -117,21 +117,34 @@ footer a{color:#F2C14E}
   .flow-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px}
   .price-sec{max-width:none}
   .price-sec>*{max-width:760px;margin-left:auto;margin-right:auto}
-  .info-card{max-width:760px}
-  section .note{max-width:760px}
+  .info-card{max-width:760px;margin-left:auto;margin-right:auto}
+  section .note{max-width:760px;margin-left:auto;margin-right:auto}
+  .price-head{max-width:760px}
   .final{padding:80px 40px}
   .final .big{font-size:40px}
   .final .cta{max-width:480px;margin:32px auto 0}
 }
+
+/* intro splash */
+#intro{position:fixed;inset:0;z-index:100;background:#E93A78;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .7s cubic-bezier(.7,0,.2,1);cursor:pointer}
+#intro.done{transform:translateY(-100%)}
+#intro .il{font-family:'Bebas Neue','Zen Kaku Gothic New',sans-serif;color:#fff;font-size:52px;line-height:1;text-shadow:3px 3px 0 #26221F;opacity:0;transform:translateY(30px);animation:rise .6s ease forwards}
+#intro .il.b{color:#26221F;text-shadow:3px 3px 0 #fff;animation-delay:.15s}
+#intro img{width:78%;max-width:420px;opacity:0;transform:translateX(-40px);animation:introBike .7s .35s ease forwards;filter:drop-shadow(6px 10px 0 rgba(38,34,31,.35))}
+#intro .icap{font-family:'Dela Gothic One';color:#fff;font-size:22px;text-shadow:2px 2px 0 #26221F;opacity:0;animation:rise .5s .8s ease forwards}
+@keyframes introBike{to{opacity:1;transform:translateX(0)}}
+@media (min-width:768px){#intro .il{font-size:88px}#intro .icap{font-size:30px}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style></head>
 <body>
+<div id="intro" aria-hidden="true"><div class="il">ONLY YOURS</div><div class="il b">&amp; ARTS FAB</div><img src="assets/bikes.png" alt=""><div class="icap">ないものは、作る。</div></div>
 <header><div class="brand"><img src="assets/char.png" alt="">O.Y.A.FAB</div><a class="dm-round" href="https://ig.me/m/o.y.a.fab" target="_blank" rel="noopener">DM</a></header>
 
 <div class="hero">
   <div class="giant rise"><div class="l1">ONLY YOURS</div><div class="l2">&amp; ARTS FAB</div></div>
   <img class="bikes" src="assets/bikes.png" alt="カスタムバイク2台">
   <h1>ないものは、作る。</h1>
-  <p class="sub">車とバイクのワンオフパーツ製作と、持ち込みOKのタイヤ交換。三重県伊賀市で、夜8時から開く小さな工房です。</p>
+  <p class="sub">車とバイクのワンオフパーツ製作と、持ち込みOKのタイヤ交換。<br>三重県伊賀市で、夜8時から開く小さな工房です。</p>
 </div>
 
 <div class="marquee"><span class="track">ONLY YOURS &amp; ARTS FAB <span class="p">★</span> NIGHT GARAGE <span class="p">★</span> IGA CITY <span class="p">★</span> OPEN 20:00–24:00 <span class="p">★</span> ONLY YOURS &amp; ARTS FAB <span class="p">★</span> NIGHT GARAGE <span class="p">★</span> IGA CITY <span class="p">★</span> OPEN 20:00–24:00 <span class="p">★</span> </span></div>
@@ -229,5 +242,13 @@ footer a{color:#F2C14E}
 <script>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+(function(){var i=document.getElementById('intro');if(!i)return;
+if(sessionStorage.getItem('oyafab_intro')){i.remove();return}
+sessionStorage.setItem('oyafab_intro','1');
+function close(){i.classList.add('done');setTimeout(function(){i.remove()},750)}
+i.addEventListener('click',close);setTimeout(close,2100);})();
 </script>
 </body></html>
